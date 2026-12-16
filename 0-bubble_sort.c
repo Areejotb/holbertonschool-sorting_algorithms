@@ -2,13 +2,14 @@
 
 /**
  * bubble_sort - sorts an array of integers in ascending order
- * @array: array of integers to sort
+ * @array: pointer to the array of integers
  * @size: number of elements in the array
  */
 void bubble_sort(int *array, size_t size)
 {
 	size_t i, j;
-	int tmp, swapped;
+	int temp;
+	int swapped;
 
 	if (array == NULL || size < 2)
 		return;
@@ -19,9 +20,9 @@ void bubble_sort(int *array, size_t size)
 		{
 			if (array[j] > array[j + 1])
 			{
-				tmp = array[j];
+				temp = array[j];
 				array[j] = array[j + 1];
-				array[j + 1] = tmp;
+				array[j + 1] = temp;
 				swapped = 1;
 				print_array(array, size);
 			}
