@@ -38,7 +38,7 @@ static int hoare_partition(int *array, size_t size, int low, int high)
 		} while (array[j] > pivot);
 
 		if (i >= j)
-			return (j);
+			return (i);
 
 		swap_ints(&array[i], &array[j]);
 		print_array(array, size);
@@ -59,8 +59,8 @@ static void hoare_sort(int *array, size_t size, int low, int high)
 	if (low < high)
 	{
 		pivot_idx = hoare_partition(array, size, low, high);
-		hoare_sort(array, size, low, pivot_idx);
-		hoare_sort(array, size, pivot_idx + 1, high);
+		hoare_sort(array, size, low, pivot_idx - 1);
+		hoare_sort(array, size, pivot_idx, high);
 	}
 }
 
