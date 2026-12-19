@@ -22,10 +22,10 @@ static void swap_ints(int *a, int *b)
  *
  * Return: Partition split index.
  */
-static ssize_t hoare_partition(int *array, size_t size, ssize_t low, ssize_t high)
+static int hoare_partition(int *array, size_t size, int low, int high)
 {
 	int pivot = array[high];
-	ssize_t i = low - 1, j = high + 1;
+	int i = low - 1, j = high + 1;
 
 	while (1)
 	{
@@ -52,9 +52,9 @@ static ssize_t hoare_partition(int *array, size_t size, ssize_t low, ssize_t hig
  * @low: Starting index.
  * @high: Ending index.
  */
-static void hoare_sort(int *array, size_t size, ssize_t low, ssize_t high)
+static void hoare_sort(int *array, size_t size, int low, int high)
 {
-	ssize_t pivot_idx;
+	int pivot_idx;
 
 	if (low < high)
 	{
@@ -75,5 +75,5 @@ void quick_sort_hoare(int *array, size_t size)
 	if (array == NULL || size < 2)
 		return;
 
-	hoare_sort(array, size, 0, (ssize_t)size - 1);
+	hoare_sort(array, size, 0, (int)size - 1);
 }
