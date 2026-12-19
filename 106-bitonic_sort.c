@@ -3,13 +3,12 @@
 
 /**
  * swap_if - Compares and swaps two elements according to sort direction.
- * @array: Full array (for printing).
- * @size: Full size of @array.
+ * @array: Array to sort.
  * @a: Index of first element.
  * @b: Index of second element.
  * @dir: 1 for ascending (UP), 0 for descending (DOWN).
  */
-static void swap_if(int *array, size_t size, size_t a, size_t b, int dir)
+static void swap_if(int *array, size_t a, size_t b, int dir)
 {
 	int tmp;
 
@@ -18,20 +17,17 @@ static void swap_if(int *array, size_t size, size_t a, size_t b, int dir)
 		tmp = array[a];
 		array[a] = array[b];
 		array[b] = tmp;
-		print_array(array, size);
 	}
 }
 
 /**
  * bitonic_merge - Recursively sorts a bitonic sequence in the given direction.
  * @array: Full array.
- * @size: Full size of @array.
  * @start: Starting index of the sequence.
  * @count: Length of the sequence (power of 2).
  * @dir: 1 for UP, 0 for DOWN.
  */
-static void bitonic_merge(int *array, size_t size,
-			  size_t start, size_t count, int dir)
+static void bitonic_merge(int *array, size_t start, size_t count, int dir)
 {
 	size_t half, i;
 
@@ -40,10 +36,10 @@ static void bitonic_merge(int *array, size_t size,
 
 	half = count / 2;
 	for (i = start; i < start + half; i++)
-		swap_if(array, size, i, i + half, dir);
+		swap_if(array, i, i + half, dir);
 
-	bitonic_merge(array, size, start, half, dir);
-	bitonic_merge(array, size, start + half, half, dir);
+	bitonic_merge(array, start, half, dir);
+	bitonic_merge(array, start + half, half, dir);
 }
 
 /**
@@ -69,7 +65,7 @@ static void bitonic_rec(int *array, size_t size,
 
 	bitonic_rec(array, size, start, half, 1);
 	bitonic_rec(array, size, start + half, half, 0);
-	bitonic_merge(array, size, start, count, dir);
+	bitonic_merge(array, start, count, dir);
 
 	printf("Result [%lu/%lu] (%s):\n", count, size, dir_str);
 	print_array(array + start, count);
